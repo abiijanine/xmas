@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas</title>
+
+    <!-- Fonts from Google Fonts (needs internet) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Great+Vibes&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Background -->
+    <div id="stars"></div>
+    <div class="moon"></div>
+
+
+    <!-- Snowy pine trees in the background -->
+   
+            <g id="pineShape">
+                <rect x="94" y="380" width="12" height="20" fill="#0a1426"/>
+                <polygon points="100,290 -12,400 212,400" fill="#0c2142"/>
+                <polygon points="100,220 20,330 180,330" fill="#0e264c"/>
+                <polygon points="100,150 34,260 166,260" fill="#102a54"/>
+                <polygon points="100,85 46,190 154,190" fill="#122f5c"/>
+                <polygon points="100,20 58,120 142,120" fill="#143460"/>
+                <g fill="#dce8f8" opacity="0.9">
+                    <polygon points="100,20 80,66 92,60 100,72 108,60 120,66"/>
+                    <polygon points="100,85 72,140 88,132 100,146 112,132 128,140"/>
+                    <polygon points="100,150 62,214 82,204 100,220 118,204 138,214"/>
+                    <polygon points="100,220 48,288 74,276 100,294 126,276 152,288"/>
+                    <polygon points="100,290 30,372 66,356 100,380 134,356 170,372"/>
+                </g>
+            </g>
+        </defs>
+    </svg>
+
+    <!-- Snowy hills at the bottom -->
+    <svg class="hills" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice">
+        <path d="M0 150 Q220 70 470 130 T980 110 T1440 140 V300 H0 Z" fill="#15213f"/>
+        <path d="M0 210 Q300 130 620 190 T1200 170 T1440 195 V300 H0 Z" fill="#0e1830"/>
+        <path d="M0 252 Q360 205 760 238 T1440 226 V300 H0 Z" fill="#e7edf7"/>
+        <path d="M0 272 Q420 238 820 262 T1440 250 V300 H0 Z" fill="#f6f9ff"/>
+    </svg>
+
+    <canvas id="snow"></canvas>
+
+    <!-- String of lights at the top (made by script.js) -->
+    <ul id="topLights"></ul>
+
+    <!-- Music button -->
+    <button id="musicBtn" onclick="toggleMusic()">🎵 Music off</button>
+
+    <main>
+
+        <!-- Title -->
+        <p class="small-text">ho ho ho</p>
+        <h1>
+            <span class="title-1">Merry Christmas</span>
+            <span class="title-2" id="herName">my babu</span>
+        </h1>
+        <p class="subtitle">just a small gesture to make you smile</p>
+        <p class="countdown" id="countdown"></p>
+
+        <p class="hint" id="hint">Our tree is waiting. Light it up.</p>
+
+        <!-- Christmas tree --> 
+        <div class="tree" id="tree">
+
+            <svg viewBox="0 0 300 450">
+
+                <defs>
+                    <!-- the branch shapes (drawn below, and also used to cut the glow) -->
+                    <path id="tier0" d="M150 58 L158 80 L156 79 L167 94 L159 93 L173 108 L163 107 L185 119 L166 121 L190 138 L150 125 L111 136 L134 121 L119 120 L137 107 L127 104 L141 93 L130 95 L144 79 L140 76 Z"/>
+                    <path id="tier1" d="M150 88 L160 113 L155 110 L172 125 L161 125 L182 138 L168 139 L196 157 L172 154 L202 167 L176 169 L211 186 L150 173 L88 183 L124 169 L96 172 L130 154 L104 154 L134 139 L120 143 L141 125 L126 128 L145 110 L140 113 Z"/>
+                    <path id="tier2" d="M150 126 L165 150 L154 147 L172 159 L160 161 L188 173 L168 175 L198 188 L175 189 L208 205 L178 203 L222 216 L185 217 L237 234 L150 221 L67 232 L114 217 L78 216 L122 203 L91 201 L127 189 L103 192 L133 175 L116 180 L137 161 L127 165 L145 147 L139 151 Z"/>
+                    <path id="tier3" d="M150 168 L166 189 L157 188 L178 200 L161 202 L191 219 L168 215 L199 232 L177 229 L212 247 L183 242 L227 256 L187 256 L236 274 L194 269 L253 282 L150 273 L49 287 L107 269 L62 271 L113 256 L74 253 L119 242 L88 240 L123 229 L98 228 L129 215 L113 217 L139 202 L126 205 L144 188 L135 190 Z"/>
+                    <path id="tier4" d="M150 216 L168 239 L158 237 L180 249 L163 251 L191 269 L173 265 L212 276 L180 279 L224 296 L186 293 L241 305 L194 307 L255 325 L203 321 L269 338 L150 325 L32 339 L98 321 L47 324 L105 307 L59 311 L113 293 L76 291 L120 279 L90 279 L128 265 L104 269 L136 251 L118 255 L142 237 L133 237 Z"/>
+                    <path id="tier5" d="M150 268 L162 291 L155 288 L180 302 L164 301 L195 315 L172 314 L211 326 L177 327 L222 343 L185 340 L236 358 L195 353 L252 371 L201 366 L268 378 L208 379 L284 397 L150 383 L16 390 L93 379 L33 377 L97 366 L48 370 L106 353 L63 356 L114 340 L77 340 L122 327 L89 327 L127 314 L104 318 L135 301 L122 299 L142 288 L133 288 Z"/>
+                    <path id="tier6" d="M150 322 L167 341 L157 337 L183 346 L164 347 L196 356 L175 357 L211 367 L179 367 L229 380 L189 377 L244 392 L199 387 L260 398 L204 397 L273 406 L212 407 L291 417 L150 409 L9 423 L89 407 L26 411 L94 397 L39 402 L103 387 L54 389 L111 377 L74 380 L118 367 L90 373 L125 357 L104 362 L133 347 L119 351 L141 337 L136 339 Z"/>
+
+                    <clipPath id="treeShape">
+                        <use href="#tier0"/>
+                        <use href="#tier1"/>
+                        <use href="#tier2"/>
+                        <use href="#tier3"/>
+                        <use href="#tier4"/>
+                        <use href="#tier5"/>
+                        <use href="#tier6"/>
+                    </clipPath>
+
+                    <!-- dark green, a little lighter at the top of each layer -->
+                    <linearGradient id="foliage" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#236f41"/>
+                        <stop offset="1" stop-color="#0a2c1e"/>
+                    </linearGradient>
+                    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0" stop-color="#6b4429"/>
+                        <stop offset="1" stop-color="#3b2314"/>
+                    </linearGradient>
+                    <!-- yellow-green light that shines through the branches -->
+                    <radialGradient id="limeGlow">
+                        <stop offset="0" stop-color="#eef27a" stop-opacity="0.85"/>
+                        <stop offset="1" stop-color="#9ac93c" stop-opacity="0"/>
+                    </radialGradient>
+
+                    <!-- red bow -->
+                    <g id="bow">
+                        <path d="M0 0 C-16 -16 -30 -7 -25 5 C-20 14 -9 7 0 0Z" fill="#d7263d"/>
+                        <path d="M0 0 C16 -16 30 -7 25 5 C20 14 9 7 0 0Z" fill="#d7263d"/>
+                        <path d="M0 0 L-11 24 L-4 20 L0 26Z" fill="#a3162b"/>
+                        <path d="M0 0 L11 24 L4 20 L0 26Z" fill="#a3162b"/>
+                        <circle cx="0" cy="0" r="4.5" fill="#f0546a"/>
+                    </g>
+                </defs>
+
+                <!-- snow on the ground and trunk -->
+                <ellipse cx="150" cy="438" rx="140" ry="14" fill="#e9f0ff" opacity="0.95"/>
+                <rect x="132" y="392" width="36" height="46" rx="4" fill="url(#wood)"/>
+
+                <!-- branches (bottom to top) -->
+                <use href="#tier6" fill="url(#foliage)" stroke="#06170f" stroke-width="1" stroke-opacity="0.5" stroke-linejoin="round"/>
+                <use href="#tier5" fill="url(#foliage)" stroke="#06170f" stroke-width="1" stroke-opacity="0.5" stroke-linejoin="round"/>
+                <use href="#tier4" fill="url(#foliage)" stroke="#06170f" stroke-width="1" stroke-opacity="0.5" stroke-linejoin="round"/>
+                <use href="#tier3" fill="url(#foliage)" stroke="#06170f" stroke-width="1" stroke-opacity="0.5" stroke-linejoin="round"/>
+                <use href="#tier2" fill="url(#foliage)" stroke="#06170f" stroke-width="1" stroke-opacity="0.5" stroke-linejoin="round"/>
+                <use href="#tier1" fill="url(#foliage)" stroke="#06170f" stroke-width="1" stroke-opacity="0.5" stroke-linejoin="round"/>
+                <use href="#tier0" fill="url(#foliage)" stroke="#06170f" stroke-width="1" stroke-opacity="0.5" stroke-linejoin="round"/>
+
+                <!-- needles: dark ones always, bright yellow-green ones when lit (made by script.js) -->
+                <g id="needlesDark"></g>
+
+                <g class="lit-only" clip-path="url(#treeShape)">
+                    <ellipse cx="135" cy="150" rx="70" ry="60" fill="url(#limeGlow)"/>
+                    <ellipse cx="170" cy="240" rx="95" ry="70" fill="url(#limeGlow)"/>
+                    <ellipse cx="120" cy="320" rx="110" ry="70" fill="url(#limeGlow)"/>
+                    <ellipse cx="190" cy="370" rx="90" ry="50" fill="url(#limeGlow)"/>
+                    <g id="needlesLit"></g>
+                </g>
+
+                <!-- tinsel spiral -->
+                <g class="tinsel" fill="none" stroke-linecap="round">
+                    <g stroke="#b9a0e4" stroke-width="10" opacity="0.9">
+                    <path d="M131 112 Q156 159 182 146"/>
+                    <path d="M110 168 Q156 215 202 202"/>
+                    <path d="M90 224 Q156 271 222 258"/>
+                    <path d="M70 280 Q156 327 242 314"/>
+                    <path d="M50 336 Q156 383 263 370"/>
+                    </g>
+                    <g stroke="#f1e6ff" stroke-width="6">
+                    <path d="M131 112 Q156 159 182 146"/>
+                    <path d="M110 168 Q156 215 202 202"/>
+                    <path d="M90 224 Q156 271 222 258"/>
+                    <path d="M70 280 Q156 327 242 314"/>
+                    <path d="M50 336 Q156 383 263 370"/>
+                    </g>
+                    <g stroke="#ffffff" stroke-width="2.4" stroke-dasharray="1 4">
+                    <path d="M131 112 Q156 159 182 146"/>
+                    <path d="M110 168 Q156 215 202 202"/>
+                    <path d="M90 224 Q156 271 222 258"/>
+                    <path d="M70 280 Q156 327 242 314"/>
+                    <path d="M50 336 Q156 383 263 370"/>
+                    </g>
+                </g>
+
+                <!-- red bows -->
+                <use href="#bow" transform="translate(177 148) scale(0.85)"/>
+                <use href="#bow" transform="translate(119 177) scale(0.85)"/>
+                <use href="#bow" transform="translate(209 260) scale(0.85)"/>
+                <use href="#bow" transform="translate(87 289) scale(0.85)"/>
+                <use href="#bow" transform="translate(241 372) scale(0.85)"/>
+
+                <!-- sparkles around the star -->
+                <g class="sparkle" fill="#fff3cf">
+                    <path d="M96 40 Q96 46 102 46 Q96 46 96 52 Q96 46 90 46 Q96 46 96 40Z"/>
+                    <path d="M208 28 Q208 35 215 35 Q208 35 208 42 Q208 35 201 35 Q208 35 208 28Z"/>
+                    <path d="M220 78 Q220 82 224 82 Q220 82 220 86 Q220 82 216 82 Q220 82 220 78Z"/>
+                </g>
+
+                <!-- small warm lights (made by script.js) -->
+                <g id="bulbs"></g>
+
+                <!-- presents under the tree -->
+                <g>
+                    <rect x="48" y="398" width="42" height="40" rx="5" fill="#d7263d"/>
+                    <rect x="64" y="398" width="10" height="40" fill="#f2cf84"/>
+                    <rect x="48" y="414" width="42" height="9"  fill="#f2cf84"/>
+                    <circle cx="61" cy="395" r="7" fill="#f2cf84"/><circle cx="77" cy="395" r="7" fill="#f2cf84"/>
+                    <circle cx="69" cy="397" r="4" fill="#d9a441"/>
+
+                    <rect x="206" y="408" width="38" height="30" rx="5" fill="#e8eefc"/>
+                    <rect x="221" y="408" width="8" height="30" fill="#d7263d"/>
+                    <rect x="206" y="419" width="38" height="8" fill="#d7263d"/>
+                    <circle cx="219" cy="405" r="6" fill="#d7263d"/><circle cx="231" cy="405" r="6" fill="#d7263d"/>
+
+                    <rect x="176" y="422" width="26" height="16" rx="4" fill="#f2cf84"/>
+                    <rect x="186" y="422" width="6" height="16" fill="#d7263d"/>
+                </g>
+            </svg>
+
+            <!-- Star on top = message 4 -->
+            <button class="star" id="star" onclick="openLetter(3)">
+                <svg viewBox="0 0 100 100">
+                    <polygon points="50.0,6.0 56.5,34.3 81.1,18.9 65.7,43.5 94.0,50.0 65.7,56.5 81.1,81.1 56.5,65.7 50.0,94.0 43.5,65.7 18.9,81.1 34.3,56.5 6.0,50.0 34.3,43.5 18.9,18.9 43.5,34.3" fill="currentColor"/>
+                    <polygon points="50,50 43.5,34.3 50.0,6.0" fill="#ffffff" opacity="0.28"/>
+                    <polygon points="50,50 50.0,6.0 56.5,34.3" fill="#000000" opacity="0.14"/>
+                    <polygon points="50,50 56.5,34.3 81.1,18.9" fill="#ffffff" opacity="0.28"/>
+                    <polygon points="50,50 81.1,18.9 65.7,43.5" fill="#000000" opacity="0.14"/>
+                    <polygon points="50,50 65.7,43.5 94.0,50.0" fill="#ffffff" opacity="0.28"/>
+                    <polygon points="50,50 94.0,50.0 65.7,56.5" fill="#000000" opacity="0.14"/>
+                    <polygon points="50,50 65.7,56.5 81.1,81.1" fill="#ffffff" opacity="0.28"/>
+                    <polygon points="50,50 81.1,81.1 56.5,65.7" fill="#000000" opacity="0.14"/>
+                    <polygon points="50,50 56.5,65.7 50.0,94.0" fill="#ffffff" opacity="0.28"/>
+                    <polygon points="50,50 50.0,94.0 43.5,65.7" fill="#000000" opacity="0.14"/>
+                    <polygon points="50,50 43.5,65.7 18.9,81.1" fill="#ffffff" opacity="0.28"/>
+                    <polygon points="50,50 18.9,81.1 34.3,56.5" fill="#000000" opacity="0.14"/>
+                    <polygon points="50,50 34.3,56.5 6.0,50.0" fill="#ffffff" opacity="0.28"/>
+                    <polygon points="50,50 6.0,50.0 34.3,43.5" fill="#000000" opacity="0.14"/>
+                    <polygon points="50,50 34.3,43.5 18.9,18.9" fill="#ffffff" opacity="0.28"/>
+                    <polygon points="50,50 18.9,18.9 43.5,34.3" fill="#000000" opacity="0.14"/>
+                </svg>
+            </button>
+
+            <!-- Ornaments with letters -->
+            <button class="ornament red"   id="orn0" style="left:37.3%; top:47.1%" onclick="openLetter(0)"></button>
+            <button class="ornament gold"  id="orn1" style="left:65.3%; top:62.7%" onclick="openLetter(1)"></button>
+            <button class="ornament pearl" id="orn2" style="left:33.3%; top:77.8%" onclick="openLetter(2)"></button>
+
+            <!-- Just decorations -->
+            <span class="ornament gold"  style="left:50%;   top:28%"></span>
+            <span class="ornament red"   style="left:58.7%; top:43.5%"></span>
+            <span class="ornament pearl" style="left:50%;   top:56%"></span>
+            <span class="ornament gold"  style="left:41.3%; top:68%"></span>
+            <span class="ornament red"   style="left:66.7%; top:78.2%"></span>
+            <span class="ornament pearl" style="left:50%;   top:85.3%"></span>
+        </div>
+
+        <button class="btn" id="lightBtn" onclick="lightTree()">✨ Light the tree</button>
+
+        <!-- Hot cocoa -->
+        <div class="box">
+            <p class="note">Make a hot choco. I'm making mine too.</p>
+            <button class="btn brown" onclick="clinkMugs()">☕ Clink mugs</button>
+        </div>
+
+        <!-- Gift (hidden until all 4 messages are opened) -->
+        <div class="box" id="giftBox" style="display:none">
+            <p class="note">You found every letter. One last gift is under the tree…</p>
+            <button class="btn" onclick="openGift()">🎁 Open your gift</button>
+        </div>
+
+        <p class="footer-text">Someday, we'll spend Christmas together.</p>
+    </main>
+
+    <!-- Popup (letters and gift use this same popup) -->
+    <div id="popup" onclick="clickOutside(event)">
+        <div id="paper">
+            <span class="seal">♥</span>
+            <button class="close-btn" onclick="closePopup()">×</button>
+            <h2 id="popupTitle"></h2>
+            <div id="popupBody"></div>
+        </div>
+    </div>
+
+    <!-- Mugs animation -->
+    <div id="mugs">
+        <span class="mug mug-left">☕</span>
+        <span class="mug mug-right">☕</span>
+        <span class="clink-text">clink!</span>
+    </div>
+
+    <!-- Floating hearts go here -->
+    <div id="hearts"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
